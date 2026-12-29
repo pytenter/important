@@ -1,0 +1,138 @@
+% !TeX program = xelatex
+% 中文单页简历 / CurVe 模板改写版
+% 使用方法：在 Overleaf 中把编译器切换为 XeLaTeX，直接上传此 .tex 文件即可。
+% 相比原模板：不再依赖 settings.sty、own-bib.bib、employment.tex 等外部文件。
+% 本文件保留 CurVe 文档类；正文改为紧凑单栏布局，以贴近此前提供的蓝色学术简历。
+% 【】标出的字段请根据真实信息替换，未确认的荣誉、英语成绩默认不显示。
+
+\documentclass[a4paper,10pt,english]{curve}
+
+% --- 中文与基础排版（需 XeLaTeX）---
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKmainfont{Noto Sans CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+}{
+  \setCJKmainfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+  \setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+}
+\IfFontExistsTF{TeX Gyre Heros}{
+  \setmainfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{
+  \setmainfont{Liberation Sans}
+  \setsansfont{Liberation Sans}
+}
+\renewcommand\familydefault{\sfdefault}
+
+\usepackage[margin=1.56cm,top=1.35cm,bottom=1.32cm]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{needspace}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+
+% --- 视觉主题 ---
+\definecolor{AcademicBlue}{HTML}{22518E}
+\definecolor{SoftBlue}{HTML}{A5BCDC}
+\definecolor{TextBlack}{HTML}{202A37}
+\definecolor{SubtleText}{HTML}{526072}
+\color{TextBlack}
+\hypersetup{colorlinks=true,urlcolor=AcademicBlue,linkcolor=AcademicBlue}
+
+% --- 需要替换的个人信息 ---
+\newcommand{\CVName}{潘子逸}
+\newcommand{\CVEmail}{your.email@example.com}
+\newcommand{\CVPhone}{15626694213}
+\newcommand{\CVGitHub}{https://github.com/pytenter}
+\newcommand{\CVMajor}{【未来技术学院/ 数据科学与大数据技术】}
+\newcommand{\CVResearchStart}{20XX.XX}
+\newcommand{\CVProjectStart}{20XX.XX}
+
+% --- 可复用排版组件 ---
+\newcommand{\CVSection}[1]{%
+  \par\vspace{0.56em}%
+  \needspace{3.3\baselineskip}%
+  {\color{AcademicBlue}\bfseries\fontsize{12}{14}\selectfont #1}\par\vspace{0.16em}%
+  {\color{SoftBlue}\rule{\linewidth}{0.70pt}}\par\vspace{0.32em}%
+}
+\newcommand{\CVEntry}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{3.8cm}@{}}
+    {\bfseries\color{AcademicBlue}#1} & {\small\color{SubtleText}#2}
+  \end{tabularx}\par\vspace{0.05em}%
+}
+\newenvironment{CVBullets}{%
+  \begin{list}{{\color{AcademicBlue}\textbullet}}{%
+    \setlength{\leftmargin}{1.15em}
+    \setlength{\labelwidth}{0.7em}
+    \setlength{\labelsep}{0.3em}
+    \setlength{\itemsep}{0.12em}
+    \setlength{\topsep}{0.16em}
+    \setlength{\parsep}{0pt}
+    \setlength{\partopsep}{0pt}
+  }
+}{\end{list}\vspace{0.04em}}
+\newcommand{\CVDetail}[1]{{\small\color{SubtleText}#1}\par}
+\newcommand{\CVSkill}[2]{\noindent\textbf{#1}\quad #2\par\vspace{0.23em}}
+
+\begin{document}
+% --- 个人信息 ---
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries \CVName}\par\vspace{0.29em}
+  {\color{SubtleText}\small 华南理工大学 \;\textbar\; 本科在读 \;\textbar\; 大模型量化 / 高效推理方向}\par\vspace{0.34em}
+  {\small
+  \faPhone\ \CVPhone\qquad
+  \faEnvelope[regular]\ \href{mailto:\CVEmail}{\CVEmail}\qquad
+  \faGithub\ \href{https://\CVGitHub}{\CVGitHub}}
+\end{center}
+\vspace{-0.20em}
+
+% --- 教育背景 ---
+\CVSection{教育背景}
+\CVEntry{华南理工大学 \;\textbar\; \CVMajor \;\textbar\; 本科}{2024.09 -- 至今}
+\CVDetail{专业排名：10 / 98\quad\textbar\quad 研究兴趣：大模型推理优化、Recurrent-State INT8 量化、可学习正交旋转}
+
+% --- 科研经历 ---
+\CVSection{科研经历}
+\CVEntry{Qwen / GDN：长上下文 Recurrent-State INT8 量化与反馈机制}{\CVResearchStart{} -- 至今}
+\begin{CVBullets}
+  \item \textbf{研究方法：}围绕 Qwen3.5-9B 的 Gated DeltaNet 状态，研究\textbf{逐 Token QDQ / Writeback 的常驻 INT8 量化}；构建原生量化、Hadamard 和可学习正交旋转的受控对照。
+  \item \textbf{端到端评测：}在 AIME26 Canonical60 上，FP 为 \textbf{52/60}、Hadamard 为 \textbf{41/60}、可学习旋转 C6R 为 \textbf{40/60}；结合 State MSE、Future-KL 与准确率分析局部误差和功能表现间的差异。
+  \item \textbf{机制验证：}构建 Frozen-Drive 干预及 32K 长程功能评估，定位 Scale Inflation 反馈风险；8 文档 No-Scale-Inflation 干预均降低 Future-KL，平均相对下降 \textbf{40.13\%}（依赖 Clean-FP Oracle，仅作为机制证据）。
+\end{CVBullets}
+\vspace{0.12em}
+
+\CVEntry{Ling / KDA：可学习正交旋转与长程功能误差评估}{\CVResearchStart{} -- 至今}
+\begin{CVBullets}
+  \item \textbf{旋转与训练：}面向 Ling-3.0-tiny 的 KDA Recurrent State，构建并评估可学习正交旋转（L6 / L7），比较 State Reconstruction、Functional Readout 与 Final-Hidden 等目标。
+  \item \textbf{长程验证：}设计严格 Persistent-INT8 QDQ、32K 轨迹和完整词表 Future-KL 评估；开展确定性、跨设备复现性与误差传播审查，分析 State MSE 与下游功能指标不一致的现象。
+\end{CVBullets}
+
+% --- 项目经历 ---
+\CVSection{项目经历}
+\CVEntry{SilverGuide：面向老年人的可解释 Mobile GUI Agent（开发中）}{\CVProjectStart{} -- 至今}
+\begin{CVBullets}
+  \item \textbf{应用目标：}针对老年人不熟悉智能手机操作的问题，设计“自然语言 / 语音描述需求—AI 解释步骤—交互式执行”的适老化任务助手。
+  \item \textbf{技术方案：}规划 Android（Kotlin / Compose、ASR / TTS）与 Python FastAPI 后端，结合 ADB、OCR / VLM 理解和操作界面；推进 Android 真机联调及可靠性、安全确认方案。
+\end{CVBullets}
+
+% --- 技术能力 ---
+\CVSection{技术能力}
+\CVSkill{模型与算法}{PyTorch；LLM 推理与评测；INT8 量化、QDQ、Recurrent Dynamics、正交旋转及长上下文误差分析。}
+\CVSkill{实验与工程}{Python；Triton / GPU 实验环境；确定性验证、AIME / Future-KL 评估、消融实验、资源监控和结果复核。}
+
+% 如有可核实的竞赛、奖学金、英语成绩，可以在此追加：
+% \CVSection{荣誉奖项}
+% \CVSkill{【年份】}{【真实奖项名称 / 获奖级别 / 主办单位】}
+% \CVSkill{英语}{CET-6：【成绩】 / TOEFL：【成绩】}
+% 如有正式录用论文，再增加论文模块；不要把进行中的研究写为已发表论文。
+
+\end{document}

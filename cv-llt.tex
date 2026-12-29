@@ -1,0 +1,371 @@
+
+% !TeX program = xelatex
+% 华南理工大学 V12 风格科研套磁简历
+% 主文件：cv-llt.tex
+% 编译器：XeLaTeX
+%
+% 依赖：
+% settings.sty
+% assets/scut_logo.png
+% assets/portrait.jpg
+
+\documentclass[a4paper,10pt,english]{curve}
+\usepackage{settings}
+
+
+% ======================================================
+% 一、个人基本信息
+% ======================================================
+
+\newcommand{\CVName}{潘子逸}
+
+\newcommand{\CVSubtitle}{
+  2024 级本科生\quad|\quad 具身智能与高效推理
+}
+
+\newcommand{\CVPhone}{15626694213}
+
+\newcommand{\CVEmail}{ftben@mail.scut.edu.cn}
+
+\newcommand{\CVGitHub}{pytenter}
+
+\newcommand{\CVSchool}{华南理工大学}
+
+\newcommand{\CVCollegeMajor}{
+  未来技术学院\quad 数据科学与大数据技术
+}
+
+\newcommand{\CVStudyDate}{2024.09 -- 至今}
+
+% 科研项目时间
+\newcommand{\CVResearchDate}{2027ACL在投}
+\newcommand{\CVTrajDate}{2027ICASSP在投}
+\newcommand{\CVProjectDate}{已完成}
+
+
+% ======================================================
+% 二、学业信息配置
+% 根据实际成绩单修改
+% ======================================================
+
+% 加权平均分
+\newcommand{\CVWeightedAvg}{90.25}
+
+% 专业排名
+\newcommand{\CVRank}{9/98}
+
+% GPA / 绩点
+\newcommand{\CVGPA}{3.87}
+
+% 英语成绩
+\newcommand{\CVCET}{521}
+
+
+% ======================================================
+% 三、部分学科成绩
+% true 表示显示课程表
+% false 表示隐藏课程表
+% ======================================================
+
+\newif\ifCVShowCourses
+\CVShowCoursestrue
+
+% 第一门课程
+\newcommand{\CVCourseA}{深度学习与计算机视觉（CS231n课程内容）}
+\newcommand{\CVCourseScoreA}{96}
+
+% 第二门课程
+\newcommand{\CVCourseB}{机器学习（周志华-西瓜书内容）}
+\newcommand{\CVCourseScoreB}{91}
+
+% 第三门课程
+\newcommand{\CVCourseC}{计算机网络}
+\newcommand{\CVCourseScoreC}{99}
+
+% 第四门课程
+\newcommand{\CVCourseD}{计算机组成原理}
+\newcommand{\CVCourseScoreD}{90}
+
+% 第五门课程
+\newcommand{\CVCourseE}{python}
+\newcommand{\CVCourseScoreE}{91}
+
+% 第六门课程
+\newcommand{\CVCourseF}{统计机器学习}
+\newcommand{\CVCourseScoreF}{94}
+
+
+% ======================================================
+% 四、正文开始
+% ======================================================
+
+\begin{document}
+
+% 绘制顶部校徽、姓名及证件照
+\CVVDrawHeader
+
+
+% ======================================================
+% 基本信息
+% ======================================================
+
+\CVVNarrowSection{基本信息}
+
+\begin{minipage}[t]{0.82\linewidth}
+
+  \CVVFieldLine{
+    电话：\CVPhone
+    \qquad
+    邮箱：\CVEmail
+  }
+
+  \CVVFieldLine{
+    \CVSchool
+    \quad|\quad
+    \CVCollegeMajor
+    \quad(\CVStudyDate)
+  }
+
+  \CVVFieldLine{
+  个人主页：
+  \href{https://pytenter.github.io/}
+  {pytenter.github.io}
+  \qquad
+  GitHub：
+  \href{https://github.com/\CVGitHub}
+  {github.com/\CVGitHub}
+}
+  
+
+\end{minipage}
+
+
+% ======================================================
+% 学业亮点
+% ======================================================
+
+\vspace{0.02cm}
+
+\CVVSection{学业亮点}
+
+\CVVAcademicRow{
+  加权均分：\CVWeightedAvg
+  \qquad
+  专业排名：\CVRank
+  \quad
+  GPA：\CVGPA
+  \qquad
+  CET-6：\CVCET
+}
+
+\CVVAcademicRow{
+  2025-2026学年国家奖学金
+  \quad
+  美国大学生数学建模竞赛H奖
+  \quad
+  Mathorcup数学建模竞赛区域赛一等奖
+}
+
+
+% 部分学科成绩表
+
+% ======================================================
+% 项目经历
+% ======================================================
+
+
+
+% ======================================================
+% 科研经历
+% 第一项：GDN/KDA 第一作者研究
+% 第二项：TrajKV 共同第一作者论文
+% ======================================================
+
+\CVVSection{科研经历}
+
+
+% ------------------------------------------------------
+% 1. GDN / KDA
+% ------------------------------------------------------
+
+% ------------------------------------------------------
+% LeaRSQ：循环状态 INT8 量化与可学习旋转
+% ------------------------------------------------------
+
+\CVVGroupHeader
+{LeaRSQ：面向线性注意力循环状态量化的可学习旋转}
+{\CVResearchDate}
+
+\CVVSmallNote{
+  \textbf{论文署名：第一作者}
+  \quad|\quad
+  Qwen3.5-9B / GDN、Ling-3.0-tiny / KDA
+}
+
+\begin{V12Bullets}
+
+  \item \textbf{研究问题：}
+  针对 GDN、KDA 等线性注意力模型在长上下文推理中
+  需要反复读取和更新循环状态的问题，
+  研究状态存储与数据搬运开销；
+  分析 INT8 量化误差在循环更新中的传播，
+  以及由此引起的数学推理和代码生成能力退化。
+
+  \item \textbf{方法创新：}
+  提出 \textbf{LeaRSQ}，
+  通过可学习正交旋转调整循环状态的量化表示。
+  冻结预训练模型参数，以高精度路径为参考，
+  联合优化局部输出重建损失与循环状态重建损失，
+  并使用 \textbf{H64 截断反向传播}训练旋转矩阵；
+  针对模型结构差异，分别在 GDN 的 \textbf{Key 侧}
+  和 KDA 的 \textbf{Value 侧}应用旋转。
+
+  \item \textbf{实验结果：}
+  论文在 AIME26 的 30 题、8 个随机种子
+  设置下报告：LeaRSQ 在 Qwen3.5-9B 和
+  Ling-3.0-tiny 上分别达到 \textbf{76.67\%} 和
+  \textbf{60.42\%}，相较固定 Hadamard 旋转分别提高
+  \textbf{7.92} 和 \textbf{13.75} 个百分点；
+  同时在 HMMT、GPQA-Diamond、MMLU-Pro 和
+  LiveCodeBench-v6 上评估数学推理、通用推理
+  与代码生成能力。
+
+  \item \textbf{系统性能：}
+  论文描述将 LeaRSQ 集成至 \textbf{SGLang}，
+  冻结训练后的旋转矩阵，并融合循环状态的
+  反量化、状态更新与再量化；
+  在每步解码后将状态写回 INT8。
+  论文给出的完整模型 TPOT 中，
+  Qwen 在 Batch Size 32 下由 \textbf{42.226 ms}
+  降至 \textbf{39.160 ms}，
+  Ling 在 Batch Size 256 下由 \textbf{48.516 ms}
+  降至 \textbf{42.860 ms}，
+  分别下降 \textbf{7.261\%} 和 \textbf{11.658\%}。
+
+\end{V12Bullets}
+
+
+% ------------------------------------------------------
+% 2. TrajKV
+% ------------------------------------------------------
+
+
+% ------------------------------------------------------
+% TrajKV：轨迹感知混合精度 KV Cache 量化
+% ------------------------------------------------------
+
+\CVVGroupHeader
+{TrajKV：面向长思维链推理的轨迹感知混合精度 KV Cache 量化}
+{\CVTrajDate}
+
+\CVVSmallNote{
+  \textbf{论文署名：共同第一作者}
+  \quad|\quad
+  DeepSeek-R1-Distill-Llama-8B、Llama-3.1-8B、Qwen3-8B
+}
+
+\begin{V12Bullets}
+
+  \item \textbf{研究问题：}
+  针对长思维链推理中 KV Cache 的显存与访存开销，
+  研究低比特量化误差通过注意力输出、隐藏状态和
+  后续 KV 递归传播的现象；分析不同历史状态对
+  后续生成的影响差异，以及 Value 侧误差在
+  所测任务中的作用。
+
+  \item \textbf{方法创新：}
+  提出 \textbf{TrajKV}，联合历史注意力得到的
+  因果重要性与 \textbf{INT2$\rightarrow$INT4}
+  重建收益，对历史 Value 进行精度分配；
+  将符合条件的 \textbf{25\% Value 升至 INT4}，
+  其余 Value 与历史 Key 保持 INT2，
+  论文报告有效 KV 存储预算约为
+  \textbf{2.50 bits/element}。
+
+  \item \textbf{实验结果：}
+  在 DeepSeek-R1-Distill-Llama-8B 上，
+  AIME24 准确率由 PatternKV-Base 的
+  \textbf{35.56\% 提升至 53.33\%}，
+  提高 \textbf{17.77 个百分点}；
+  AIME25 由 \textbf{23.33\% 提升至 30.00\%}。
+  同时在 LongBench 和 Qwen3-8B 上评估
+  长上下文理解与跨模型效果。
+
+  \item \textbf{系统性能：}
+  实现 \textbf{K2/V2/V4 压缩域注意力}，
+  避免完整物化历史 FP16 KV Cache；
+  在 V100 32GB 上，16K 上下文、Batch Size 8 时，
+  KV 运行时显存由 \textbf{17.18 GB 降至 2.69 GB}；
+  4K 上下文下完整模型最大 Batch Size
+  由 \textbf{4 提升至 8}。
+
+\end{V12Bullets}
+
+
+
+
+\CVVSection{项目经历}
+
+\CVVGroupHeader
+{$\pi_{0.5}$：基于 CL-LoRA 与原型回放的持续学习及真机实践}
+{\CVProjectDate}
+
+
+
+\CVVSmallNote{
+  \textbf{研究平台：}
+  LIBERO / Kinova Gen3
+  \quad|\quad
+  VLA 持续学习与机器人操作
+}
+
+\begin{V12Bullets}
+
+  \item \textbf{研究问题：}
+  针对视觉语言动作模型顺序学习多个机器人任务时的
+  灾难性遗忘问题，研究在冻结主要预训练权重、
+  仅保留少量历史示范的条件下，
+  如何兼顾新任务学习与旧任务能力保留。
+
+    \item \textbf{方法创新：}
+  基于 $\pi_{0.5}$ 适配 CL-LoRA 持续学习框架：
+  对 LoRA-A 进行正交初始化并冻结，
+  将浅层 LoRA-B 设为跨任务共享，
+  深层 LoRA-B 按任务保存至参数 bank，
+  通过梯度与优化器更新屏蔽保护旧任务参数；
+  采用动作条件原型回放，融合多模态上下文、
+  动作专家和物理运动特征，从旧任务真实示范中
+  筛选代表性样本，并在学习新任务时定期回放，
+  约束共享部分更新，缓解旧任务遗忘。
+
+  \item \textbf{实验结果：}
+    在 LIBERO 四任务顺序学习实验中，
+  普通 LoRA 无回放的最终平均成功率为
+  \textbf{24.5\%}，CL-LoRA 无回放为
+  \textbf{68.5\%}；加入原型回放后，
+  CL-LoRA 达到 \textbf{91\%}，同预算均匀回放
+  达到 \textbf{87\%}
+
+  \item \textbf{真机经验：}
+  另基于 Kinova Gen3 搭建桌面抓取放置数据流程，
+  完成 \textbf{107 条真实示范轨迹}采集与整理、
+  机器人状态及动作标签重建，并使用腕部和外部视觉和
+  机器人状态对 $\pi_{0.5}$ 进行微调；
+  完成 MuJoCo和真机Kinova 闭环评估
+
+\end{V12Bullets}
+
+
+% ======================================================
+% 技术能力
+% ======================================================
+
+
+
+
+
+% ======================================================
+% 文档结束
+% ======================================================
+
+\end{document}

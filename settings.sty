@@ -1,0 +1,138 @@
+% V12-style LaTeX resume stylesheet.
+% Adapted to visually follow the user's V12 PowerPoint layout.
+% Not the original green/red settings.sty from CurVe demo.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{settings}[2026/10/17 V12 academic resume style]
+
+\RequirePackage[UTF8,fontset=none]{ctex}
+\RequirePackage{fontspec}
+\IfFontExistsTF{Noto Sans CJK SC}{%
+  \setCJKmainfont{Noto Sans CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+}{%
+  \setCJKmainfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+  \setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+}
+\IfFontExistsTF{Liberation Sans}{%
+  \setmainfont{Liberation Sans}
+  \setsansfont{Liberation Sans}
+}{%
+  \setmainfont{Latin Modern Sans}
+  \setsansfont{Latin Modern Sans}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage[paper=a4paper,left=1.35cm,right=1.35cm,top=0.34cm,bottom=0.57cm]{geometry}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{eso-pic}
+\usetikzlibrary{calc}
+\RequirePackage[table]{xcolor}
+\RequirePackage{needspace}
+\RequirePackage[colorlinks=true,urlcolor=V12Blue,linkcolor=V12Blue]{hyperref}
+\RequirePackage{microtype}
+
+\definecolor{V12Blue}{HTML}{2F5497}        % extracted from PPTX: headings
+\definecolor{V12Group}{HTML}{24587E}       % extracted from PPTX: research group
+\definecolor{V12Line}{HTML}{A6BEDD}        % derived: pale divider
+\definecolor{V12Text}{HTML}{20262D}        % extracted from PPTX: body
+\definecolor{V12Dim}{HTML}{526170}         % extracted from PPTX: dates
+\definecolor{V12Light}{HTML}{F1F5F9}       % photo placeholder
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\color{V12Text}
+\newcommand{\CVVBodyFont}{\fontsize{9}{12.2}\selectfont}
+\newcommand{\CVVLabelFont}{\fontsize{9.5}{12.5}\selectfont}
+
+% Fixed header follows template: left university identity; centered name; right portrait.
+% Optional files assets/scut_logo.png and assets/portrait.jpg are automatically used when provided.
+\newcommand{\CVVDrawHeader}{%
+  \noindent
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % Only reserve header height; portrait extends below it as in the reference PPT.
+    \path[use as bounding box] (0,0) rectangle (18.3,1.63);
+    \IfFileExists{assets/scut_logo.png}{%
+      \node[anchor=north west,inner sep=0pt] at (0,1.57)
+       {\includegraphics[width=5.60cm,height=1.27cm,keepaspectratio]{assets/scut_logo.png}};
+    }{%
+      \draw[V12Blue,line width=1.1pt] (0.37,1.15) circle[radius=0.47cm];
+      \node[font=\bfseries\fontsize{9.2}{10}\selectfont,text=V12Blue]
+       at (0.37,1.15) {SCUT};
+      \node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{15}{18}\selectfont,text=V12Blue]
+       at (1.00,1.39) {华南理工大学};
+      \node[anchor=west,inner sep=0pt,font=\fontsize{5.1}{6.5}\selectfont,text=V12Blue]
+       at (1.00,1.00) {SOUTH CHINA UNIVERSITY OF TECHNOLOGY};
+    }
+    \node[anchor=north,inner sep=0pt,font=\bfseries\fontsize{16.5}{20}\selectfont,text=black]
+       at (9.13,1.38) {\CVName};
+    \node[anchor=north,inner sep=0pt,font=\fontsize{9.3}{12}\selectfont,text=V12Text]
+       at (9.13,0.66) {\CVSubtitle};
+    \begin{scope}[overlay]
+      \IfFileExists{assets/portrait.jpg}{%
+        \node[anchor=north west,inner sep=0pt] at (16.045,1.56)
+           {\includegraphics[width=2.63cm,height=3.76cm,keepaspectratio]{assets/portrait.jpg}};
+      }{%
+        \path[draw=V12Line,fill=V12Light,line width=.75pt,rounded corners=1.2pt]
+          (16.045,1.56) rectangle (18.675,-2.20);
+        \node[font=\fontsize{10}{12}\selectfont,text=V12Dim]
+          at (17.36,-.25) {证件照};
+        \node[font=\fontsize{6.8}{10}\selectfont,text=V12Dim]
+          at (17.36,-.56) {可替换};
+      }
+    \end{scope}
+  \end{tikzpicture}\par\vspace{0.09cm}%
+}
+
+\newcommand{\CVVSection}[1]{%
+  \par\vspace{0.05cm}%
+  \needspace{2.1\baselineskip}%
+  {\color{V12Blue}\bfseries\fontsize{12.8}{14.0}\selectfont #1\par}%
+  \vspace{0.07cm}%
+  {\color{V12Line}\hrule height 0.76pt}%
+  \vspace{0.10cm}%
+}
+% Like V12's first (short) divider: stop before the photo column.
+\newcommand{\CVVNarrowSection}[1]{%
+  \par\vspace{0.05cm}%
+  \needspace{2.1\baselineskip}%
+  {\color{V12Blue}\bfseries\fontsize{12.8}{14.0}\selectfont #1\par}%
+  \vspace{0.07cm}%
+  {\color{V12Line}\hrule width .862\linewidth height 0.76pt}%
+  \vspace{0.10cm}%
+}
+\newcommand{\CVVFieldLine}[1]{{\CVVLabelFont #1\par\vspace{0.08cm}}}
+\newcommand{\CVVAcademicRow}[1]{{\CVVBodyFont \textbullet\hspace{0.45em}#1\par\vspace{0.08cm}}}
+\newcommand{\CVVSubjectTable}{%
+  \begingroup\fontsize{8.2}{10.3}\selectfont\arrayrulecolor{V12Line}\renewcommand{\arraystretch}{1.06}
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{1.52cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{1.52cm}|}
+  \hline
+  \CVCourseA & \CVCourseScoreA & \CVCourseB & \CVCourseScoreB\\\hline
+  \CVCourseC & \CVCourseScoreC & \CVCourseD & \CVCourseScoreD\\\hline
+  \CVCourseE & \CVCourseScoreE & \CVCourseF & \CVCourseScoreF\\\hline
+  \end{tabularx}%
+  \endgroup\par\vspace{0.06cm}%
+}
+\newcommand{\CVVGroupHeader}[2]{%
+  \begin{tabularx}{\linewidth}{@{}!{\color{V12Blue}\vrule width 1.7pt}@{\hspace{0.13cm}}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{4cm}@{}}
+  {\bfseries\color{V12Group}\fontsize{10.5}{13.5}\selectfont #1}&{\fontsize{8.6}{12}\selectfont\color{V12Dim}#2}
+  \end{tabularx}\par\vspace{0.055cm}%
+}
+\newcommand{\CVVProjectHeader}[2]{%
+  \par\vspace{0.06cm}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{4cm}@{}}
+  {\bfseries\fontsize{9.9}{12.5}\selectfont #1}&{\fontsize{8.5}{12}\selectfont\color{V12Dim}#2}
+  \end{tabularx}\par\vspace{0.02cm}%
+}
+\newenvironment{V12Bullets}{%
+  \begingroup\CVVBodyFont
+  \begin{list}{\textbullet}{\setlength{\leftmargin}{1.15em}\setlength{\labelwidth}{.75em}\setlength{\labelsep}{.2em}\setlength{\itemsep}{.10cm}\setlength{\parsep}{0pt}\setlength{\topsep}{.035cm}\setlength{\partopsep}{0pt}}
+}{\end{list}\endgroup\vspace{0.06cm}}
+\newcommand{\CVVSubDivider}{\par\vspace{0.10cm}{\color{V12Line}\rule{\linewidth}{0.4pt}}\par\vspace{0.05cm}}
+\newcommand{\CVVSmallNote}[1]{{\fontsize{8.4}{10.4}\selectfont\color{V12Dim}#1\par}}
+\newcommand{\CVVSkill}[2]{{\CVVBodyFont\textbullet\hspace{.38em}\textbf{#1}：#2\par\vspace{0.095cm}}}
